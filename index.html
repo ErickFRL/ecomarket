@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMarket — Página Principal</title>
+  <!-- bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --eco-green: #2f8f46;
+      --eco-light: #f5fbf6;
+    }
+    body{
+      background: var(--eco-light);
+      padding-top: 70px;
+    }
+    .brand { font-weight: 700; color: var(--eco-green); }
+    .product-card:hover{ transform: translateY(-6px); transition: .2s; }
+    .product-img{ height: 160px; object-fit: cover; }
+    .price { color: var(--eco-green); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <!-- navbar con logo, links y carrito -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand" href="index.html">EcoMarket</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item">
+            <!-- boton carrito que abre el offcanvas -->
+            <button class="btn btn-outline-success ms-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart">
+              🛒 Carrito <span id="cartCount" class="badge bg-success">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- portada principal con imagen de fondo -->
+    <section class="mb-5">
+      <div class="p-5 text-center bg-image rounded-3" 
+           style="background-image: url('https://i0.wp.com/cepes.org.pe/wp-content/uploads/2020/10/papas.jpg?resize=2000%2C1200&ssl=1'); height: 400px; background-size: cover; background-position: center;">
+        <div class="mask" style="background-color: rgba(0,0,0,0.5); height:100%;">
+          <div class="d-flex justify-content-center align-items-center h-100">
+            <div class="text-white">
+              <h1 class="mb-3">Bienvenido a EcoMarket</h1>
+              <h4 class="mb-3">Productos orgánicos, frescos y saludables</h4>
+              <a class="btn btn-success btn-lg" href="#productos" role="button">Ver productos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- texto de bienvenida debajo de la portada -->
+    <section class="hero my-4 p-3 shadow-sm">
+      <h1 class="display-6">Productos orgánicos frescos</h1>
+      <p class="lead">Frutas, verduras y granos seleccionados para ti.</p>
+    </section>
+
+    <!-- seccion de productos -->
+    <section id="productos" class="my-4">
+      <h2>Productos destacados</h2>
+      <div id="productGrid" class="row row-cols-1 row-cols-md-3 g-4">
+        <!-- los productos se van a cargar con main.js -->
+      </div>
+    </section>
+
+    <!-- seccion de contacto -->
+    <section id="contacto" class="my-5">
+      <h3>Contacto</h3>
+      <form id="contactForm">
+        <div class="mb-3">
+          <label for="name" class="form-label">Nombre</label>
+          <input type="text" id="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Correo</label>
+          <input type="email" id="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label">Mensaje</label>
+          <textarea id="message" rows="4" class="form-control" required></textarea>
+        </div>
+        <button class="btn btn-success" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <!-- pie de pagina -->
+    <footer class="text-center mt-4">
+      <small>&copy; EcoMarket — Proyecto demo</small>
+    </footer>
+  </main>
+
+  <!-- carrito lateral (offcanvas) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart">
+    <div class="offcanvas-header">
+      <h5>Tu carrito</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cartItems"></div>
+
+      <!-- total del carrito -->
+      <div class="d-flex justify-content-between mt-3">
+        <strong>Total:</strong> <span id="cartTotal">S/ 0.00</span>
+      </div>
+
+      <!-- boton de pagar -->
+      <div class="mt-3 text-center">
+        <button id="checkoutBtn" class="btn btn-success w-100">Pagar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- bootstrap js y mi archivo js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
