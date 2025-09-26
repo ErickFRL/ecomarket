@@ -24,11 +24,17 @@ function saveCart() {
 }
 
 // Renderizar productos en la página principal
-function renderProducts() {
+function renderProducts(filter = "") {
   const grid = document.getElementById("productGrid");
   grid.innerHTML = "";
 
-  products.forEach(p => {
+  // Filtrar productos según lo que escriba el usuario
+  const filtered = products.filter(p =>
+    p.name.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  // Mostrar los productos filtrados
+  filtered.forEach(p => {
     const col = document.createElement("div");
     col.className = "col";
     col.innerHTML = `
@@ -44,6 +50,11 @@ function renderProducts() {
     `;
     grid.appendChild(col);
   });
+
+  // si no hay resultados
+  if (filtered.length === 0) {
+    grid.innerHTML = `<p class="text-muted">No se encontraron productos.</p>`;
+  }
 }
 
 // Renderizar el carrito en el offcanvas
@@ -130,6 +141,11 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
     </div>
   `;
 });
+// evento del buscador
+document.getElementById("searchInput").addEventListener("input", e => {
+  renderProducts(e.target.value);
+});
+
 
 
 // ---------------- INICIALIZACIÓN ---------------- //
